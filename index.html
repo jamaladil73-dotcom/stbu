@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Style Story Builder</title>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;background:#f0f0f0;margin:0;padding:20px}
+.container{max-width:500px;margin:auto;background:#fff;padding:20px;border-radius:16px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px}
+button{width:100%;padding:14px;background:#7ea34a;color:#fff;border:none;border-radius:10px;font-size:18px;cursor:pointer}
+canvas{width:100%;margin-top:20px;background:#fff;border:1px solid #ddd}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>منشئ ستوريات احترافي</h2>
+
+<input type="file" id="productImage">
+<input type="text" id="title" placeholder="اسم المنتج">
+<input type="text" id="price" placeholder="السعر">
+<input type="text" id="feature1" placeholder="الميزة الأولى">
+<input type="text" id="feature2" placeholder="الميزة الثانية">
+<input type="text" id="feature3" placeholder="الميزة الثالثة">
+
+<button onclick="generateStory()">إنشاء ستوري</button>
+
+<canvas id="storyCanvas" width="1080" height="1920"></canvas>
+</div>
+
+<script>
+const canvas=document.getElementById('storyCanvas');
+const ctx=canvas.getContext('2d');
+
+function drawHeart(x,y,size,color){
+ctx.save();
+ctx.fillStyle=color;
+ctx.beginPath();
+ctx.moveTo(x,y);
+ctx.bezierCurveTo(x+size,y-size,x+size*2,y+size/2,x,y+size*2);
+ctx.bezierCurveTo(x-size*2,y+size/2,x-size,y-size,x,y);
+ctx.fill();
+ctx.restore();
+}
+
+function generateStory(){
+ctx.clearRect(0,0,1080,1920);
+
+ctx.fillStyle="#f5f5f5";
+ctx.fillRect(0,0,1080,1920);
+
+ctx.fillStyle="#222";
+ctx.font="50px Arial";
+ctx.fillText("☰",70,100);
+
+ctx.fillStyle="#7ea34a";
+ctx.font="bold 60px Arial";
+ctx.fillText("GREEN",820,100);
+
+drawHeart(540,1050,180,"#88a94b");
+
+const title=document.getElementById('title').value || "اسم المنتج";
+ctx.fillStyle="#222";
+ctx.font="bold 90px Arial";
+ctx.textAlign="center";
+ctx.fillText(title,540,320);
+
+const price=document.getElementById('price').value || "30000";
+ctx.fillStyle="#7ea34a";
+ctx.font="bold 130px Arial";
+ctx.fillText(price,540,520);
+
+ctx.fillStyle="#444";
+ctx.font="40px Arial";
+ctx.fillText(document.getElementById('feature1').value,540,650);
+ctx.fillText(document.getElementById('feature2').value,540,710);
+ctx.fillText(document.getElementById('feature3').value,540,770);
+
+const file=document.getElementById('productImage').files[0];
+
+if(file){
+const img=new Image();
+img.onload=function(){
+ctx.drawImage(img,220,820,640,640);
+};
+img.src=URL.createObjectURL(file);
+}
+
+ctx.fillStyle="#555";
+ctx.font="30px Arial";
+ctx.fillText("www.example.com",540,1780);
+ctx.fillText("+964 XXX XXX XXXX",540,1840);
+}
+</script>
+</body>
+</html>
